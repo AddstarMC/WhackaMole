@@ -1,7 +1,5 @@
 package whackamole.whackamole;
 
-import dev.jorel.commandapi.CommandAPI;
-import dev.jorel.commandapi.CommandAPISpigotConfig;
 import org.bukkit.plugin.java.JavaPlugin;
 import whackamole.whackamole.CD.Commands.WhackaMoleCMD;
 import whackamole.whackamole.DB.SQLite;
@@ -20,8 +18,6 @@ public final class Main extends JavaPlugin {
 
   @Override
   public void onLoad() {
-    CommandAPI.onLoad(new CommandAPISpigotConfig(this));
-
     Logger.onLoad(this);
     valid_config = Config.onLoad(this);
     if (!valid_config) return;
@@ -31,7 +27,6 @@ public final class Main extends JavaPlugin {
     SQLite.onLoad();
     AnimationReward.loadAnimationFiles(this);
     RewardFile.loadFile(this);
-
 
   }
 
@@ -46,10 +41,10 @@ public final class Main extends JavaPlugin {
       this.getServer().getPluginManager().disablePlugin(this);
       return;
     }
+
     this.manager.onLoad(this);
 
     RewardsManager.onLoad();
-    CommandAPI.onEnable();
 
     new WhackaMoleCMD().Register();
     this.getServer().getPluginManager().registerEvents(this.manager, this);

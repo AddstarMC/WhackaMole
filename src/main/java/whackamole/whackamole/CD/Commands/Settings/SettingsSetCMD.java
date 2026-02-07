@@ -150,21 +150,21 @@ public class SettingsSetCMD extends SubCommand {
 
   private Argument<Settings> settingNameArgument() {
     return new CustomArgument<>(new TextArgument("Settings"), Info -> {
-      if (Settings.DIRECTION.toString().equals(Info.input()))                 return Settings.DIRECTION;
-      if (Settings.HASJACKPOT.toString().equals(Info.input()))                return Settings.HASJACKPOT;
-      if (Settings.JACKPOTSPAWNCHANCE.toString().equals(Info.input()))        return Settings.JACKPOTSPAWNCHANCE;
-      if (Settings.MISSCOUNT.toString().equals(Info.input()))                 return Settings.MISSCOUNT;
-      if (Settings.SCOREPOINTS.toString().equals(Info.input()))               return Settings.SCOREPOINTS;
-      if (Settings.SPAWNTIMER.toString().equals(Info.input()))                return Settings.SPAWNTIMER;
-      if (Settings.SPAWNCHANCE.toString().equals(Info.input()))               return Settings.SPAWNCHANCE;
-      if (Settings.MOLESPEED.toString().equals(Info.input()))                 return Settings.MOLESPEED;
-      if (Settings.DIFFICULTYSCALE.toString().equals(Info.input()))           return Settings.DIFFICULTYSCALE;
-      if (Settings.DIFFICULTYSCORE.toString().equals(Info.input()))           return Settings.DIFFICULTYSCORE;
-      if (Settings.COOLDOWN.toString().equals(Info.input()))                  return Settings.COOLDOWN;
-      if (Settings.MUSIC.toString().equals(Info.input()))                     return Settings.MUSIC;
-      if (Settings.MOLEHEAD.toString().equals(Info.input()))                  return Settings.MOLEHEAD;
-      if (Settings.JACKPOTHEAD.toString().equals(Info.input()))               return Settings.JACKPOTHEAD;
-      if (Settings.TOGGLESCOREBOARD.toString().equals(Info.input()))          return Settings.TOGGLESCOREBOARD;
+      if (Settings.DIRECTION.toString().equals(Info.currentInput()))                 return Settings.DIRECTION;
+      if (Settings.HASJACKPOT.toString().equals(Info.currentInput()))                return Settings.HASJACKPOT;
+      if (Settings.JACKPOTSPAWNCHANCE.toString().equals(Info.currentInput()))        return Settings.JACKPOTSPAWNCHANCE;
+      if (Settings.MISSCOUNT.toString().equals(Info.currentInput()))                 return Settings.MISSCOUNT;
+      if (Settings.SCOREPOINTS.toString().equals(Info.currentInput()))               return Settings.SCOREPOINTS;
+      if (Settings.SPAWNTIMER.toString().equals(Info.currentInput()))                return Settings.SPAWNTIMER;
+      if (Settings.SPAWNCHANCE.toString().equals(Info.currentInput()))               return Settings.SPAWNCHANCE;
+      if (Settings.MOLESPEED.toString().equals(Info.currentInput()))                 return Settings.MOLESPEED;
+      if (Settings.DIFFICULTYSCALE.toString().equals(Info.currentInput()))           return Settings.DIFFICULTYSCALE;
+      if (Settings.DIFFICULTYSCORE.toString().equals(Info.currentInput()))           return Settings.DIFFICULTYSCORE;
+      if (Settings.COOLDOWN.toString().equals(Info.currentInput()))                  return Settings.COOLDOWN;
+      if (Settings.MUSIC.toString().equals(Info.currentInput()))                     return Settings.MUSIC;
+      if (Settings.MOLEHEAD.toString().equals(Info.currentInput()))                  return Settings.MOLEHEAD;
+      if (Settings.JACKPOTHEAD.toString().equals(Info.currentInput()))               return Settings.JACKPOTHEAD;
+      if (Settings.TOGGLESCOREBOARD.toString().equals(Info.currentInput()))          return Settings.TOGGLESCOREBOARD;
       return Settings.NULL;
 
     }).replaceSuggestions(ArgumentSuggestions.strings(

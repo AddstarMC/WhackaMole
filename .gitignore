@@ -112,8 +112,6 @@ buildNumber.properties
 # Common working directory
 run/
 
-pom.xml
-
 plugins/
 test/*
 output/

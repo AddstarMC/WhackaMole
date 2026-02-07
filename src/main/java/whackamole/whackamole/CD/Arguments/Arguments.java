@@ -20,13 +20,13 @@ public class Arguments {
      * @return Argument<Game>
      */
     public static Argument<Game> Games() {
-        return new CustomArgument<Game, String>(new StringArgument("Game"), info -> {
+        return new CustomArgument<>(new StringArgument("Game"), info -> {
             for (var game : Manager.games) {
-                if (game.getName().equals(info.input())) {
+                if (game.getName().equals(info.currentInput())) {
                     return game;
                 }
             }
-            throw CustomArgumentException.fromString(Translator.COMMANDS_ARGUMENTS_UNKNOWNGAMENAME.Format(info.input()));
+            throw CustomArgumentException.fromString(Translator.COMMANDS_ARGUMENTS_UNKNOWNGAMENAME.Format(info.currentInput()));
         }).replaceSuggestions(ArgumentSuggestions.stringsWithTooltips(Info -> {
             List<IStringTooltip> IDS = new ArrayList<>();
             for (var game : Manager.games) {
@@ -55,6 +55,6 @@ public class Arguments {
 
 
     protected static CustomArgumentException InputError(String message) {
-        return CustomArgument.CustomArgumentException.fromString(message);
+        return CustomArgumentException.fromString(message);
     }
 }

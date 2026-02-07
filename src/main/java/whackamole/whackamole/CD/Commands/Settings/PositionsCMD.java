@@ -49,7 +49,7 @@ public class PositionsCMD extends SubCommand {
 
       if (game == null) { return "failed"; }
 
-      switch (Info.input()) {
+      switch (Info.currentInput()) {
         case "highscore" -> game.setHighScoreLocation(player.getLocation().add(0,2,0));
         case "teleport" -> {
           if (!game.setTeleportLocation(player.getWorld(), player.getLocation().getX(), player.getLocation().getY() + 1, player.getLocation().getZ())){
@@ -60,7 +60,7 @@ public class PositionsCMD extends SubCommand {
         }
         case "streak" -> game.setStreakHoloLocation(player.getWorld(), player.getLocation().getX(), player.getLocation().getY() + 1, player.getLocation().getZ());
       }
-      return Info.input();
+      return Info.currentInput();
     }).replaceSuggestions(ArgumentSuggestions.stringsWithTooltips(suggestionInfo -> new IStringTooltip[] {
             StringTooltip.ofString("highscore", Translator.COMMANDS_TIPS_HIGHSCORE.Format()),
             StringTooltip.ofString("teleport", Translator.COMMANDS_TIPS_TELEPORT.Format()),

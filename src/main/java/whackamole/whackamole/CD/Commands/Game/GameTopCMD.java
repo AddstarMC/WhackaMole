@@ -31,7 +31,7 @@ public class GameTopCMD extends SubCommand {
       StringBuilder outputString = new StringBuilder(ChatColor.YELLOW + "\n[>------------------------------------<]\n" +
               "|" + ChatColor.WHITE + " Game: " + ChatColor.AQUA + ChatColor.BOLD + game.getName());
 
-      switch (Info.input()) {
+      switch (Info.currentInput()) {
         case "score" -> {
           var score = game.getScoreboard().getTop(0);
           outputString.append(line).append(ChatColor.WHITE).append("Type: ").append(ChatColor.GOLD).append("Score").append(line);
